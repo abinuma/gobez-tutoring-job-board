@@ -1,0 +1,2 @@
+Please confirm your Gobez email address by visiting:
+{{ activate_url }}

@@ -69,5 +69,19 @@ ruff format --check .
 pytest
 ```
 
+### Authentication setup
+
+Email verification and password reset emails are printed to the development console. Google login is wired to the Google provider; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in your local environment and register this callback URL in Google Cloud:
+
+`http://localhost:8000/accounts/google/login/callback/`
+
+Admin access requires TOTP MFA. After creating a staff user, provision its authenticator device once:
+
+```powershell
+python manage.py create_admin_totp admin@example.com
+```
+
+Add the printed secret to an authenticator app, then use the generated code on the admin login screen.
+
 ## Changing the documentation
 Update the relevant file in the same commit as the code change: `docs: ...`.

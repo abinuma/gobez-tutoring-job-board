@@ -1,4 +1,9 @@
-from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
-urlpatterns = [path("admin/", admin.site.urls)]
+from apps.accounts import admin as accounts_admin  # noqa: F401
+from apps.accounts.admin_site import admin_site
+
+urlpatterns = [
+    path("admin/", admin_site.urls),
+    path("accounts/", include("allauth.urls")),
+]

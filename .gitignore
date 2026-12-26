@@ -1,0 +1,16 @@
+.venv/
+.venv-msys/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+db.sqlite3
+staticfiles/
+media/
+.idea/
+.vscode/

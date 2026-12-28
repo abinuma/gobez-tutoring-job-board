@@ -11,3 +11,5 @@ def test_auth_pages_use_shared_layout(client):
     assert 'class="site-header"' in content
     assert 'class="site-footer"' in content
     assert 'href="/static/css/app.css"' in content
+    assert "data-theme-toggle" in content
+    assert 'localStorage.getItem("gobez-theme")' in content

@@ -22,6 +22,20 @@
   font-synthesis: none;
 }
 
+:root[data-theme="dark"] {
+  --primary: #479e96;
+  --primary-container: #003733;
+  --on-primary: #00201d;
+  --accent: #ffb95f;
+  --background: #0b111e;
+  --surface: #131b2e;
+  --surface-subtle: #283044;
+  --on-surface: #f8fafc;
+  --on-surface-muted: #a3abc4;
+  --outline: #3e4947;
+  --outline-variant: #283044;
+}
+
 * { box-sizing: border-box; }
 html { min-width: 320px; }
 body { margin: 0; min-width: 320px; background: var(--background); }
@@ -37,6 +51,8 @@ a { color: inherit; }
 .site-nav__link, .footer-links a { font-size: 12px; font-weight: 600; text-decoration: none; }
 .site-nav__link { padding: 8px; }
 .site-nav__link:hover, .footer-links a:hover { color: var(--primary); }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--outline-variant); border-radius: var(--radius); color: var(--on-surface); background: var(--surface); font-size: 18px; line-height: 1; cursor: pointer; }
+.theme-toggle:hover { background: var(--surface-subtle); }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: var(--radius); padding: 8px 16px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .button--compact { min-height: 36px; padding: 8px 12px; font-size: 12px; }
 .button--primary { color: var(--on-primary); background: var(--primary); }
@@ -57,6 +73,12 @@ a { color: inherit; }
 .site-footer__inner { display: flex; flex-direction: column; gap: 16px; padding: 24px var(--page-margin); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .footer-meta { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--outline-variant); padding-top: 12px; color: var(--on-surface-muted); font-size: 13px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { color-scheme: light; transition: color-scheme 120ms ease-out; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  body, .site-header, .site-footer, .auth-card, .theme-toggle, .auth-card input { transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out; }
+}
 
 @media (min-width: 640px) {
   .site-header__inner, .site-footer__inner, .site-main { padding-left: 24px; padding-right: 24px; }

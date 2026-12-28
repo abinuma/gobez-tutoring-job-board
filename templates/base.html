@@ -9,7 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Mulish:wght@700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("gobez-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+    })();
+  </script>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/theme.js' %}" defer></script>
   {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -22,6 +30,9 @@
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+            <span data-theme-icon aria-hidden="true">☾</span>
+          </button>
           <a class="site-nav__link" href="{% url 'account_login' %}">{% translate "Log in" %}</a>
           <a class="button button--primary button--compact" href="{% url 'account_signup' %}">{% translate "Sign up" %}</a>
         </nav>

@@ -13,6 +13,7 @@ class AlertPreference(models.Model):
     sms_on = models.BooleanField(default=False)
     telegram_chat_id = models.CharField(max_length=100, blank=True)
     telegram_link_token = models.CharField(max_length=100, blank=True)
+    telegram_link_expires_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return f"Alert preferences for {self.tutor}"

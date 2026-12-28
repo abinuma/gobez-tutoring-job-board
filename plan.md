@@ -67,7 +67,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [x] Status change emails — `feat(notifications): email application updates`
 
 ## Phase 8: Telegram and SMS
-- [ ] Bot linking with one-time token and secured webhook — `feat(notifications): add telegram alerts`
+- [x] Bot linking with one-time token and secured webhook — `feat(notifications): add telegram alerts`
 - [ ] SMS channel with retry limit — `feat(notifications): add sms alerts`
 
 ## Phase 9: Quality

@@ -1,6 +1,11 @@
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+import json
 
+from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
+from django.views.decorators.csrf import csrf_exempt
+
+from .channels.telegram import TelegramWebhookError, validate_webhook_secret
 from .forms import AlertPreferenceForm
 from .models import AlertPreference
 
@@ -16,3 +21,18 @@ def alert_settings(request):
     else:
         form = AlertPreferenceForm(instance=preference)
     return render(request, "notifications/settings.html", {"form": form})
+
+
+@csrf_exempt
+def telegram_webhook(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST required"}, status=405)
+    try:
+        validate_webhook_secret(request)
+    except TelegramWebhookError:
+        return JsonResponse({"error": "Unauthorized"}, status=403)
+    try:
+        json.loads(request.body or b"{}")
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid JSON"}, status=400)
+    return JsonResponse({"ok": True})

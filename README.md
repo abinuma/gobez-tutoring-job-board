@@ -69,6 +69,19 @@ ruff format --check .
 pytest
 ```
 
+### Setup and admin checklist
+
+After installing dependencies, run migrations and seed local lookup data:
+
+```powershell
+python manage.py migrate
+python manage.py seed_data
+python manage.py createsuperuser
+python manage.py create_admin_totp admin@example.com
+```
+
+Use the printed TOTP secret with an authenticator app. In production, set a real `SECRET_KEY`, database/Redis URLs, allowed hosts, OAuth credentials, notification-provider credentials, and private-storage credentials through the deployment environment.
+
 ### Authentication setup
 
 Email verification and password reset emails are printed to the development console. Google login is wired to the Google provider; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in your local environment and register this callback URL in Google Cloud:

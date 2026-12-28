@@ -80,6 +80,6 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [ ] Production Dockerfile and release steps — `chore(deploy): add production configuration`
 - [x] Terms, privacy and consent — `docs(legal): add terms and privacy content`
 - [ ] Backups, error monitoring, restore test — `chore(ops): add backups and monitoring`
-- [ ] Setup and admin instructions in root README — `docs: add setup and admin guide`
+- [x] Setup and admin instructions in root README — `docs: add setup and admin guide`
 
 **Done when:** a full journey works on staging: sign up, verify, post vacancy, receive alert, apply, hire.

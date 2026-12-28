@@ -139,3 +139,43 @@ def test_admin_review_blocks_invalid_transition(application_context):
 
     with pytest.raises(ApplicationRuleError, match="cannot move"):
         review_application(application=application, status="hired")
+
+
+@pytest.mark.django_db
+def test_unverified_email_and_active_limit_are_enforced(application_context):
+    user, profile, vacancy = application_context
+    EmailAddress.objects.filter(user=user).update(verified=False)
+
+    with pytest.raises(ApplicationRuleError, match="Verify your email"):
+        apply_to_vacancy(user=user, vacancy=vacancy)
+
+    EmailAddress.objects.filter(user=user).update(verified=True)
+    for index in range(5):
+        extra_vacancy = Vacancy.objects.create(
+            title_en=f"Extra {index}",
+            description_en="Teach",
+            pay_type="hourly",
+            pay_amount=Decimal("300.00"),
+            required_sex="any",
+            curriculum="local",
+            mode="remote",
+            start_date=date.today(),
+            days_per_week=2,
+            hours_per_day=Decimal("1.00"),
+            status="open",
+            published_at=timezone.now(),
+        )
+        Application.objects.create(vacancy=extra_vacancy, tutor=profile)
+
+    with pytest.raises(ApplicationRuleError, match="active application limit"):
+        apply_to_vacancy(user=user, vacancy=vacancy)
+
+
+@pytest.mark.django_db
+def test_tutor_cannot_withdraw_another_tutors_application(application_context):
+    user, _, vacancy = application_context
+    application = apply_to_vacancy(user=user, vacancy=vacancy)
+    other_user = User.objects.create_user("not-owner@example.com", "password")
+
+    with pytest.raises(ApplicationRuleError, match="another tutor"):
+        withdraw_application(application=application, user=other_user)

@@ -58,7 +58,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [x] Apply and withdraw with all rules — `feat(applications): add apply and withdraw`
 - [x] Tutor dashboard — `feat(applications): add application tracking`
 - [x] Admin shortlist, hire, reject, reopen — `feat(applications): add admin review actions`
-- [ ] Rule and permission tests — `test(applications): cover eligibility rules`
+- [x] Rule and permission tests — `test(applications): cover eligibility rules`
 
 ## Phase 7: Matching and email alerts
 - [ ] Celery setup — `chore(jobs): configure celery`

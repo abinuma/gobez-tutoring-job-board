@@ -25,12 +25,16 @@ def test_signup_creates_unverified_email_account(client, settings):
             "email": "new-tutor@example.com",
             "password1": "A-strong-password-123",
             "password2": "A-strong-password-123",
+            "terms_accepted": "on",
+            "privacy_accepted": "on",
         },
     )
 
     assert response.status_code == 302
     user = User.objects.get(email="new-tutor@example.com")
     assert EmailAddress.objects.get(user=user).verified is False
+    assert user.terms_accepted_at is not None
+    assert user.privacy_accepted_at is not None
     assert len(mail.outbox) == 1
 
 

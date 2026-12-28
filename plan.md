@@ -78,7 +78,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 
 ## Phase 10: Launch
 - [ ] Production Dockerfile and release steps — `chore(deploy): add production configuration`
-- [ ] Terms, privacy and consent — `docs(legal): add terms and privacy content`
+- [x] Terms, privacy and consent — `docs(legal): add terms and privacy content`
 - [ ] Backups, error monitoring, restore test — `chore(ops): add backups and monitoring`
 - [ ] Setup and admin instructions in root README — `docs: add setup and admin guide`
 

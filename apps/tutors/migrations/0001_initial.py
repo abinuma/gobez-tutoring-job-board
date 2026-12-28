@@ -4,6 +4,9 @@ from django.conf import settings
 from django.db import migrations, models
 import django.db.models.deletion
 
+import apps.tutors.models
+import apps.tutors.validators
+
 
 class Migration(migrations.Migration):
     initial = True
@@ -32,8 +35,8 @@ class Migration(migrations.Migration):
                 ("experience_details", models.TextField(blank=True)),
                 ("curricula", models.CharField(choices=[("local", "Local"), ("international", "International")], max_length=20)),
                 ("accepts_remote", models.BooleanField(default=False)),
-                ("photo", models.ImageField(blank=True, upload_to="tutors/photos/")),
-                ("cv", models.FileField(blank=True, upload_to="tutors/cvs/")),
+                ("photo", models.ImageField(blank=True, storage=apps.tutors.models.private_storage, upload_to=apps.tutors.models.private_upload_path, validators=[apps.tutors.validators.validate_profile_photo])),
+                ("cv", models.FileField(blank=True, storage=apps.tutors.models.private_storage, upload_to=apps.tutors.models.private_upload_path, validators=[apps.tutors.validators.validate_cv])),
                 ("religion_consent_at", models.DateTimeField(blank=True, null=True)),
                 ("area", models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name="tutor_profiles", to="core.area")),
                 ("grade_levels", models.ManyToManyField(related_name="tutor_profiles", to="core.gradelevel")),

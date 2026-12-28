@@ -3,6 +3,19 @@ from django.db import models
 
 from apps.core.models import Area, GradeLevel, Subject, TimestampedModel
 
+from .storage import PrivateFileStorage
+from .validators import validate_cv, validate_profile_photo
+
+
+def private_upload_path(instance, filename):
+    from uuid import uuid4
+
+    extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else "bin"
+    return f"tutors/{instance.user_id}/{uuid4().hex}.{extension}"
+
+
+private_storage = PrivateFileStorage()
+
 
 class TutorProfile(TimestampedModel):
     SEX_CHOICES = [("male", "Male"), ("female", "Female")]
@@ -40,8 +53,18 @@ class TutorProfile(TimestampedModel):
     grade_levels = models.ManyToManyField(GradeLevel, related_name="tutor_profiles")
     curricula = models.CharField(max_length=20, choices=CURRICULUM_CHOICES)
     accepts_remote = models.BooleanField(default=False)
-    photo = models.ImageField(upload_to="tutors/photos/", blank=True)
-    cv = models.FileField(upload_to="tutors/cvs/", blank=True)
+    photo = models.ImageField(
+        storage=private_storage,
+        upload_to=private_upload_path,
+        blank=True,
+        validators=[validate_profile_photo],
+    )
+    cv = models.FileField(
+        storage=private_storage,
+        upload_to=private_upload_path,
+        blank=True,
+        validators=[validate_cv],
+    )
     religion_consent_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

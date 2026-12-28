@@ -7,6 +7,8 @@ from apps.accounts.models import User
 from apps.core.models import Area, GradeLevel, Subject
 from apps.tutors.forms import TutorProfileForm
 from apps.tutors.models import TutorProfile
+from apps.tutors.storage import PrivateFileStorage
+from apps.tutors.validators import validate_cv, validate_profile_photo
 
 
 @pytest.fixture
@@ -65,3 +67,26 @@ def test_profile_form_rejects_underage_tutor(lookup_data):
 
     assert form.is_valid() is False
     assert "birth_date" in form.errors
+
+
+@pytest.mark.django_db
+def test_upload_validation_rejects_large_and_wrong_files():
+    from django.core.exceptions import ValidationError
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    oversized = SimpleUploadedFile(
+        "photo.jpg", b"x" * (5 * 1024 * 1024 + 1), content_type="image/jpeg"
+    )
+    invalid_type = SimpleUploadedFile("photo.gif", b"x", content_type="image/gif")
+
+    with pytest.raises(ValidationError):
+        validate_profile_photo(oversized)
+    with pytest.raises(ValidationError):
+        validate_cv(invalid_type)
+
+
+def test_private_storage_does_not_expose_urls():
+    storage = PrivateFileStorage()
+
+    with pytest.raises(PermissionError):
+        storage.url("tutors/1/private.pdf")

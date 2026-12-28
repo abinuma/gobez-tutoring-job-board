@@ -72,7 +72,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 
 ## Phase 9: Quality
 - [ ] Complete Amharic translation (have a fluent speaker review) — `feat(i18n): complete amharic translations`
-- [ ] Query, image and caching improvements — `perf: optimize pages for slow networks`
+- [x] Query, image and caching improvements — `perf: optimize pages for slow networks`
 - [ ] Security settings; `manage.py check --deploy` — `chore(security): harden production settings`
 - [ ] Phone, dark mode and accessibility fixes — `fix(ui): resolve responsive and accessibility issues`
 

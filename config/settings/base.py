@@ -127,3 +127,9 @@ CELERY_RESULT_BACKEND = CELERY_BROKER_URL
 CELERY_TASK_ALWAYS_EAGER = False
 CELERY_TIMEZONE = TIME_ZONE
 SMS_API_URL = os.getenv("SMS_API_URL", "https://sms-provider.invalid/messages")
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "gobez-local-cache",
+    }
+}

@@ -17,5 +17,7 @@ def vacancy_matches_profile(profile, vacancy):
 
 
 def matching_vacancies(profile):
-    vacancies = Vacancy.objects.public().prefetch_related("subjects")
+    vacancies = (
+        Vacancy.objects.public().select_related("area", "grade_level").prefetch_related("subjects")
+    )
     return [vacancy for vacancy in vacancies if vacancy_matches_profile(profile, vacancy)]

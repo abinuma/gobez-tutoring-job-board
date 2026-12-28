@@ -40,7 +40,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 
 ## Phase 4: Tutor profile
 - [x] Subject, area, grade models and seed command — `feat(core): add lookup data`
-- [ ] Profile model, form, completeness check — `feat(tutors): add tutor profile`
+- [x] Profile model, form, completeness check — `feat(tutors): add tutor profile`
 - [ ] Private file storage and upload validation — `feat(tutors): add secure document uploads`
 - [ ] ID submission and admin review — `feat(tutors): add national id verification`
 - [ ] Verified badge — `feat(tutors): show verified badge`

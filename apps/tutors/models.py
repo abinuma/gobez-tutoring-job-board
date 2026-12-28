@@ -1,0 +1,63 @@
+from django.conf import settings
+from django.db import models
+
+from apps.core.models import Area, GradeLevel, Subject, TimestampedModel
+
+
+class TutorProfile(TimestampedModel):
+    SEX_CHOICES = [("male", "Male"), ("female", "Female")]
+    RELIGION_CHOICES = [
+        ("orthodox", "Orthodox"),
+        ("muslim", "Muslim"),
+        ("protestant", "Protestant"),
+        ("catholic", "Catholic"),
+        ("other", "Other"),
+    ]
+    EDUCATION_CHOICES = [
+        ("student", "Student"),
+        ("diploma", "Diploma"),
+        ("degree", "Degree"),
+        ("masters", "Masters"),
+        ("phd", "PhD"),
+    ]
+    CURRICULUM_CHOICES = [("local", "Local"), ("international", "International")]
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tutor_profile"
+    )
+    full_name = models.CharField(max_length=200)
+    birth_date = models.DateField()
+    phone = models.CharField(max_length=30)
+    sex = models.CharField(max_length=10, choices=SEX_CHOICES)
+    religion = models.CharField(max_length=20, choices=RELIGION_CHOICES)
+    area = models.ForeignKey(Area, on_delete=models.PROTECT, related_name="tutor_profiles")
+    education_level = models.CharField(max_length=20, choices=EDUCATION_CHOICES)
+    field_of_study = models.CharField(max_length=150)
+    institution = models.CharField(max_length=200)
+    experience_years = models.PositiveIntegerField(default=0)
+    experience_details = models.TextField(blank=True)
+    subjects = models.ManyToManyField(Subject, related_name="tutor_profiles")
+    grade_levels = models.ManyToManyField(GradeLevel, related_name="tutor_profiles")
+    curricula = models.CharField(max_length=20, choices=CURRICULUM_CHOICES)
+    accepts_remote = models.BooleanField(default=False)
+    photo = models.ImageField(upload_to="tutors/photos/", blank=True)
+    cv = models.FileField(upload_to="tutors/cvs/", blank=True)
+    religion_consent_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["full_name"]
+
+    def __str__(self):
+        return self.full_name
+
+    @property
+    def completion_percentage(self):
+        from .services import profile_completion_percentage
+
+        return profile_completion_percentage(self)
+
+    @property
+    def is_complete(self):
+        from .services import profile_is_complete
+
+        return profile_is_complete(self)

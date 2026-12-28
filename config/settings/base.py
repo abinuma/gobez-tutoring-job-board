@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "allauth.socialaccount.providers.google",
     "apps.accounts",
     "apps.core",
+    "apps.tutors",
 ]
 
 MIDDLEWARE = [

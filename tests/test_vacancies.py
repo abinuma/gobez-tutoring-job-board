@@ -92,3 +92,38 @@ def test_public_list_and_detail_hide_draft(client, vacancy_lookup_data):
     assert "Secret draft" not in list_response.content.decode()
     assert detail_response.status_code == 200
     assert client.get(reverse("vacancies:detail", args=[draft.pk])).status_code == 404
+
+
+@pytest.mark.django_db
+def test_vacancy_filters_and_htmx_partial(client, vacancy_lookup_data):
+    area, grade, subject = vacancy_lookup_data
+    other_subject = Subject.objects.create(name_en="English")
+    common = {
+        "description_en": "Teach",
+        "pay_type": "hourly",
+        "pay_amount": Decimal("300.00"),
+        "required_sex": "any",
+        "curriculum": "local",
+        "mode": "remote",
+        "start_date": date.today(),
+        "days_per_week": 2,
+        "hours_per_day": Decimal("1.00"),
+        "status": "open",
+        "published_at": timezone.now(),
+        "area": area,
+        "grade_level": grade,
+    }
+    maths = Vacancy.objects.create(title_en="Maths online", **common)
+    maths.subjects.add(subject)
+    english = Vacancy.objects.create(title_en="English online", **common)
+    english.subjects.add(other_subject)
+
+    response = client.get(
+        reverse("vacancies:list"), {"subject": subject.pk}, HTTP_HX_REQUEST="true"
+    )
+
+    assert response.status_code == 200
+    content = response.content.decode()
+    assert "Maths online" in content
+    assert "English online" not in content
+    assert "filter-card" not in content

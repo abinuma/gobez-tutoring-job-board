@@ -109,6 +109,11 @@ html[lang="am"] .brand, html[lang="am"] .auth-card h1 { font-family: "Noto Sans 
 .support-card > div { display: flex; flex-direction: column; gap: 4px; }
 .prose-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
 .vacancy-list { display: flex; flex-direction: column; gap: 12px; }
+.filter-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface); }
+.filter-grid { display: grid; gap: 8px; }
+.filter-grid input, .filter-grid select { width: 100%; min-height: 40px; border: 1px solid var(--outline); border-radius: var(--radius); padding: 8px 10px; color: var(--on-surface); background: var(--surface); font: inherit; font-size: 13px; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 16px 0; color: var(--on-surface-muted); font-size: 13px; }
+.pagination a { color: var(--primary); font-weight: 600; text-decoration: none; }
 .vacancy-card { display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface); }
 .vacancy-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .vacancy-card h2, .vacancy-card h2 a { margin: 0; color: var(--on-surface); font-size: 16px; line-height: 1.35; text-decoration: none; }
@@ -140,6 +145,7 @@ html[lang="am"] .brand, html[lang="am"] .auth-card h1 { font-family: "Noto Sans 
 @media (min-width: 640px) {
   .hero-card, .trust-card { padding: 24px; }
   .card-grid--three { grid-template-columns: repeat(3, 1fr); }
+  .filter-grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
   .trust-card, .support-card { flex-direction: row; align-items: center; justify-content: space-between; }
   .trust-card > div { max-width: 560px; }
   .trust-list { grid-template-columns: repeat(3, 1fr); }

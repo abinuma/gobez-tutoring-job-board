@@ -9,12 +9,10 @@
       <h1>{% translate "Open tutoring vacancies" %}</h1>
       <p>{% translate "Find tutoring opportunities with clear ETB pay, schedules, and locations." %}</p>
     </header>
-    <section class="vacancy-list" aria-label="{% translate 'Open tutoring vacancies' %}">
-      {% for vacancy in vacancies %}
-        {% include "vacancies/_card.html" %}
-      {% empty %}
-        <div class="empty-card"><h2>{% translate "No open vacancies yet" %}</h2><p>{% translate "Check back soon for new tutoring opportunities." %}</p></div>
-      {% endfor %}
-    </section>
+    <form class="filter-card" method="get" action="{% url 'vacancies:list' %}" hx-get="{% url 'vacancies:list' %}" hx-target="#vacancy-results" hx-push-url="true">
+      <div class="filter-grid">{{ form.q }}{{ form.area }}{{ form.subject }}{{ form.mode }}{{ form.curriculum }}</div>
+      <button class="button button--primary button--compact" type="submit">{% translate "Filter vacancies" %}</button>
+    </form>
+    <div id="vacancy-results">{% include "vacancies/_results.html" %}</div>
   </div>
 {% endblock %}

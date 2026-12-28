@@ -3,6 +3,7 @@ from decimal import Decimal
 
 import pytest
 from allauth.account.models import EmailAddress
+from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import User
@@ -94,3 +95,15 @@ def test_application_rules_block_duplicate_and_ineligible_tutor(application_cont
         apply_to_vacancy(user=user, vacancy=second)
 
     assert Application.objects.filter(tutor=profile).count() == 1
+
+
+@pytest.mark.django_db
+def test_tutor_dashboard_shows_only_current_users_applications(client, application_context):
+    user, _, vacancy = application_context
+    application = apply_to_vacancy(user=user, vacancy=vacancy)
+
+    client.force_login(user)
+    response = client.get(reverse("applications:my_list"))
+
+    assert response.status_code == 200
+    assert application.vacancy.title_en in response.content.decode()

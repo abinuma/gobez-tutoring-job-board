@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Gobez · {% translate "My Applications" %}{% endblock %}
+
+{% block page_content %}
+  <div class="public-page public-page--reading">
+    <header class="page-heading"><h1>{% translate "My Applications" %}</h1><p>{% translate "Track every application you have sent from one place." %}</p></header>
+    <section class="application-list" aria-label="{% translate 'My applications' %}">
+      {% for application in applications %}
+        <article class="application-card">
+          <div><h2>{{ application.vacancy.title_en }}</h2><p class="muted">{% if application.vacancy.area %}{{ application.vacancy.area.name_en }}{% else %}{% translate "Remote" %}{% endif %} · {{ application.created_at|date:"M j, Y" }}</p></div>
+          <span class="status-pill status-pill--{{ application.status }}">{{ application.get_status_display }}</span>
+        </article>
+      {% empty %}
+        <div class="empty-card"><h2>{% translate "No applications yet" %}</h2><p>{% translate "Browse open vacancies to find your next tutoring opportunity." %}</p><a class="button button--primary" href="{% url 'vacancies:list' %}">{% translate "Browse vacancies" %}</a></div>
+      {% endfor %}
+    </section>
+  </div>
+{% endblock %}

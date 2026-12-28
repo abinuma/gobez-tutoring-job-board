@@ -114,6 +114,15 @@ html[lang="am"] .brand, html[lang="am"] .auth-card h1 { font-family: "Noto Sans 
 .filter-grid input, .filter-grid select { width: 100%; min-height: 40px; border: 1px solid var(--outline); border-radius: var(--radius); padding: 8px 10px; color: var(--on-surface); background: var(--surface); font: inherit; font-size: 13px; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 16px 0; color: var(--on-surface-muted); font-size: 13px; }
 .pagination a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.application-list { display: flex; flex-direction: column; gap: 12px; }
+.application-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface); }
+.application-card h2 { margin: 0; font-size: 16px; }
+.application-card p { margin: 4px 0 0; }
+.status-pill { border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.status-pill--submitted { color: #155e75; background: #cffafe; }
+.status-pill--shortlisted { color: #854d0e; background: #fef3c7; }
+.status-pill--hired { color: #166534; background: #dcfce7; }
+.status-pill--rejected, .status-pill--withdrawn { color: #991b1b; background: #fee2e2; }
 .vacancy-card { display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface); }
 .vacancy-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .vacancy-card h2, .vacancy-card h2 a { margin: 0; color: var(--on-surface); font-size: 16px; line-height: 1.35; text-decoration: none; }

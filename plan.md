@@ -43,7 +43,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [x] Profile model, form, completeness check — `feat(tutors): add tutor profile`
 - [x] Private file storage and upload validation — `feat(tutors): add secure document uploads`
 - [ ] ID submission and admin review — `feat(tutors): add national id verification`
-- [ ] Verified badge — `feat(tutors): show verified badge`
+- [x] Verified badge — `feat(tutors): show verified badge`
 
 **Done when:** one tutor cannot open another tutor's files.
 

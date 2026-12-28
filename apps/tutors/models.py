@@ -86,6 +86,10 @@ class TutorProfile(TimestampedModel):
 
         return profile_is_complete(self)
 
+    @property
+    def is_verified(self):
+        return self.id_verifications.filter(status="approved").exists()
+
 
 class IDVerification(TimestampedModel):
     STATUS_CHOICES = [

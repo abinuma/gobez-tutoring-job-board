@@ -122,3 +122,33 @@ def test_id_submission_encrypts_number_and_admin_can_approve(lookup_data):
     verification.refresh_from_db()
     assert verification.status == "approved"
     assert verification.reviewed_by == user
+    assert tutor.is_verified is True
+
+
+@pytest.mark.django_db
+def test_rejected_id_does_not_show_verified_badge(lookup_data):
+    user = User.objects.create_user("rejected-tutor@example.com", "password")
+    tutor = TutorProfile.objects.create(
+        user=user,
+        full_name="Rejected Tutor",
+        birth_date=date.today() - timedelta(days=365 * 25),
+        phone="0911000000",
+        sex="male",
+        religion="muslim",
+        area=lookup_data["area"],
+        education_level="degree",
+        field_of_study="Mathematics",
+        institution="University",
+        curricula="local",
+    )
+    verification = submit_id_verification(
+        tutor,
+        id_number="ID-54321",
+        front_image="front.png",
+        back_image="back.png",
+    )
+    review_id_verification(
+        verification, reviewer=user, status="rejected", rejection_reason="Unreadable"
+    )
+
+    assert tutor.is_verified is False

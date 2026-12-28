@@ -39,7 +39,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [x] Public pages — `feat(core): add public pages`
 
 ## Phase 4: Tutor profile
-- [ ] Subject, area, grade models and seed command — `feat(core): add lookup data`
+- [x] Subject, area, grade models and seed command — `feat(core): add lookup data`
 - [ ] Profile model, form, completeness check — `feat(tutors): add tutor profile`
 - [ ] Private file storage and upload validation — `feat(tutors): add secure document uploads`
 - [ ] ID submission and admin review — `feat(tutors): add national id verification`

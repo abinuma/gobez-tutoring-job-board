@@ -1,6 +1,8 @@
 import pytest
 from django.urls import reverse
 
+from apps.core.models import Area, GradeLevel, Subject
+
 
 @pytest.mark.django_db
 def test_auth_pages_use_shared_layout(client):
@@ -33,3 +35,14 @@ def test_public_pages_are_available(client):
 
         assert response.status_code == 200
         assert 'class="site-header"' in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_seed_command_creates_lookup_data():
+    from django.core.management import call_command
+
+    call_command("seed_data")
+
+    assert Subject.objects.count() == 6
+    assert Area.objects.count() == 4
+    assert GradeLevel.objects.count() == 6

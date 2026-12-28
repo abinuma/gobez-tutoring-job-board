@@ -3,6 +3,7 @@ from django.db import models
 
 from apps.core.models import Area, GradeLevel, Subject, TimestampedModel
 
+from .crypto import decrypt_value, encrypt_value
 from .storage import PrivateFileStorage
 from .validators import validate_cv, validate_profile_photo
 
@@ -84,3 +85,43 @@ class TutorProfile(TimestampedModel):
         from .services import profile_is_complete
 
         return profile_is_complete(self)
+
+
+class IDVerification(TimestampedModel):
+    STATUS_CHOICES = [
+        ("pending", "Pending"),
+        ("approved", "Approved"),
+        ("rejected", "Rejected"),
+    ]
+
+    tutor = models.ForeignKey(
+        TutorProfile, on_delete=models.CASCADE, related_name="id_verifications"
+    )
+    id_number = models.BinaryField()
+    front_image = models.ImageField(
+        storage=private_storage,
+        upload_to=private_upload_path,
+        validators=[validate_profile_photo],
+    )
+    back_image = models.ImageField(
+        storage=private_storage,
+        upload_to=private_upload_path,
+        validators=[validate_profile_photo],
+    )
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
+    rejection_reason = models.TextField(blank=True)
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="reviewed_id_verifications",
+        null=True,
+        blank=True,
+    )
+
+    def set_id_number(self, value):
+        self.id_number = encrypt_value(value)
+
+    @property
+    def id_number_value(self):
+        return decrypt_value(self.id_number)

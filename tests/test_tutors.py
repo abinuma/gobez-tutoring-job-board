@@ -7,6 +7,7 @@ from apps.accounts.models import User
 from apps.core.models import Area, GradeLevel, Subject
 from apps.tutors.forms import TutorProfileForm
 from apps.tutors.models import TutorProfile
+from apps.tutors.services import review_id_verification, submit_id_verification
 from apps.tutors.storage import PrivateFileStorage
 from apps.tutors.validators import validate_cv, validate_profile_photo
 
@@ -90,3 +91,34 @@ def test_private_storage_does_not_expose_urls():
 
     with pytest.raises(PermissionError):
         storage.url("tutors/1/private.pdf")
+
+
+@pytest.mark.django_db
+def test_id_submission_encrypts_number_and_admin_can_approve(lookup_data):
+    user = User.objects.create_user("id-tutor@example.com", "password")
+    tutor = TutorProfile.objects.create(
+        user=user,
+        full_name="ID Tutor",
+        birth_date=date.today() - timedelta(days=365 * 25),
+        phone="0911000000",
+        sex="female",
+        religion="orthodox",
+        area=lookup_data["area"],
+        education_level="degree",
+        field_of_study="Physics",
+        institution="University",
+        curricula="local",
+    )
+    verification = submit_id_verification(
+        tutor,
+        id_number="ID-12345",
+        front_image="front.png",
+        back_image="back.png",
+    )
+
+    assert verification.id_number != b"ID-12345"
+    assert verification.id_number_value == "ID-12345"
+    review_id_verification(verification, reviewer=user, status="approved")
+    verification.refresh_from_db()
+    assert verification.status == "approved"
+    assert verification.reviewed_by == user

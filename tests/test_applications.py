@@ -8,7 +8,13 @@ from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.applications.models import Application
-from apps.applications.services import ApplicationRuleError, apply_to_vacancy, withdraw_application
+from apps.applications.services import (
+    ApplicationRuleError,
+    apply_to_vacancy,
+    reopen_application,
+    review_application,
+    withdraw_application,
+)
 from apps.core.models import Area, GradeLevel, Subject
 from apps.tutors.models import TutorProfile
 from apps.vacancies.models import Vacancy
@@ -107,3 +113,29 @@ def test_tutor_dashboard_shows_only_current_users_applications(client, applicati
 
     assert response.status_code == 200
     assert application.vacancy.title_en in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_admin_review_transitions_and_reopen(application_context):
+    user, _, vacancy = application_context
+    application = apply_to_vacancy(user=user, vacancy=vacancy)
+
+    review_application(application=application, status="shortlisted")
+    review_application(application=application, status="rejected")
+    reopen_application(application=application)
+    application.refresh_from_db()
+    assert application.status == "submitted"
+
+    review_application(application=application, status="shortlisted")
+    review_application(application=application, status="hired")
+    vacancy.refresh_from_db()
+    assert vacancy.status == "filled"
+
+
+@pytest.mark.django_db
+def test_admin_review_blocks_invalid_transition(application_context):
+    user, _, vacancy = application_context
+    application = apply_to_vacancy(user=user, vacancy=vacancy)
+
+    with pytest.raises(ApplicationRuleError, match="cannot move"):
+        review_application(application=application, status="hired")

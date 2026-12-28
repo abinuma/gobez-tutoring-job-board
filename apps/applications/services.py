@@ -6,6 +6,10 @@ from .models import Application
 
 MAX_ACTIVE_APPLICATIONS = 5
 ACTIVE_STATUSES = {"submitted", "shortlisted"}
+REVIEW_TRANSITIONS = {
+    "submitted": {"shortlisted", "rejected"},
+    "shortlisted": {"hired", "rejected"},
+}
 
 
 class ApplicationRuleError(ValueError):
@@ -57,4 +61,33 @@ def withdraw_application(*, application, user):
     application.status = "withdrawn"
     application.status_changed_at = timezone.now()
     application.save(update_fields=["status", "status_changed_at", "updated_at"])
+    return application
+
+
+@transaction.atomic
+def review_application(*, application, status):
+    if status not in {"shortlisted", "hired", "rejected"}:
+        raise ApplicationRuleError("Invalid review status.")
+    if status not in REVIEW_TRANSITIONS.get(application.status, set()):
+        raise ApplicationRuleError("This application cannot move to that status.")
+    application.status = status
+    application.status_changed_at = timezone.now()
+    application.save(update_fields=["status", "status_changed_at", "updated_at"])
+    if status == "hired":
+        application.vacancy.status = "filled"
+        application.vacancy.save(update_fields=["status", "updated_at"])
+    return application
+
+
+@transaction.atomic
+def reopen_application(*, application):
+    if application.status not in {"rejected", "withdrawn"}:
+        raise ApplicationRuleError("Only rejected or withdrawn applications can be reopened.")
+    application.status = "submitted"
+    application.status_changed_at = timezone.now()
+    application.save(update_fields=["status", "status_changed_at", "updated_at"])
+    if application.vacancy.status in {"closed", "filled"}:
+        application.vacancy.status = "open"
+        application.vacancy.published_at = timezone.now()
+        application.vacancy.save(update_fields=["status", "published_at", "updated_at"])
     return application

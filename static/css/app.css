@@ -51,6 +51,9 @@ a { color: inherit; }
 .site-nav__link, .footer-links a { font-size: 12px; font-weight: 600; text-decoration: none; }
 .site-nav__link { padding: 8px; }
 .site-nav__link:hover, .footer-links a:hover { color: var(--primary); }
+.language-switch { display: inline-flex; align-items: center; border: 1px solid var(--outline-variant); border-radius: var(--radius); padding: 3px; background: var(--surface-subtle); }
+.language-button { min-width: 28px; border: 0; border-radius: var(--radius-sm); padding: 5px 6px; color: var(--on-surface-muted); background: transparent; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.language-button--active { color: var(--on-surface); background: var(--surface); }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--outline-variant); border-radius: var(--radius); color: var(--on-surface); background: var(--surface); font-size: 18px; line-height: 1; cursor: pointer; }
 .theme-toggle:hover { background: var(--surface-subtle); }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: var(--radius); padding: 8px 16px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
@@ -73,6 +76,8 @@ a { color: inherit; }
 .site-footer__inner { display: flex; flex-direction: column; gap: 16px; padding: 24px var(--page-margin); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .footer-meta { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--outline-variant); padding-top: 12px; color: var(--on-surface-muted); font-size: 13px; }
+html[lang="am"] body { font-family: "Noto Sans Ethiopic", "Instrument Sans", sans-serif; }
+html[lang="am"] .brand, html[lang="am"] .auth-card h1 { font-family: "Noto Sans Ethiopic", "Mulish", sans-serif; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root { color-scheme: light; transition: color-scheme 120ms ease-out; }

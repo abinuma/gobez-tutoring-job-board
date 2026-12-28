@@ -13,3 +13,6 @@ def test_auth_pages_use_shared_layout(client):
     assert 'href="/static/css/app.css"' in content
     assert "data-theme-toggle" in content
     assert 'localStorage.getItem("gobez-theme")' in content
+    assert 'data-language="am"' in content
+    assert 'src="/static/js/language.js"' in content
+    assert "Noto+Sans+Ethiopic" in content

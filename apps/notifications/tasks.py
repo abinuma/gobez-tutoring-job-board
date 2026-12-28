@@ -6,6 +6,7 @@ try:
 except ImportError:  # pragma: no cover - local test fallback before dependencies are installed
 
     def shared_task(function):
+        function.delay = function
         return function
 
 
@@ -41,3 +42,22 @@ def send_job_alerts_for_tutor(tutor_id):
             log.error = str(exc)
             log.save(update_fields=["status", "error"])
     return sent
+
+
+@shared_task
+def send_application_status_email(application_id):
+    from apps.applications.models import Application
+
+    application = Application.objects.select_related("tutor__user", "vacancy").get(
+        pk=application_id
+    )
+    send_mail(
+        subject=f"Gobez application update: {application.get_status_display()}",
+        message=(
+            f"Your application for {application.vacancy.title_en} is now "
+            f"{application.get_status_display().lower()}."
+        ),
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[application.tutor.user.email],
+    )
+    return application.status

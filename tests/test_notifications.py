@@ -7,9 +7,10 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import User
+from apps.applications.models import Application
 from apps.core.models import Area, GradeLevel, Subject
 from apps.notifications.models import AlertPreference, NotificationLog
-from apps.notifications.tasks import send_job_alerts_for_tutor
+from apps.notifications.tasks import send_application_status_email, send_job_alerts_for_tutor
 from apps.tutors.models import TutorProfile
 from apps.vacancies.models import Vacancy
 
@@ -80,3 +81,15 @@ def test_alert_settings_are_protected_and_saved(client, notification_context):
     preference = AlertPreference.objects.get(tutor__user=user)
     assert preference.email_on is False
     assert preference.telegram_on is True
+
+
+@pytest.mark.django_db
+def test_application_status_email_uses_current_status(notification_context):
+    user, tutor, vacancy, _ = notification_context
+    application = Application.objects.create(vacancy=vacancy, tutor=tutor, status="shortlisted")
+
+    with patch("apps.notifications.tasks.send_mail", return_value=1) as send_mail:
+        assert send_application_status_email(application.pk) == "shortlisted"
+
+    assert send_mail.call_args.kwargs["recipient_list"] == [user.email]
+    assert "Shortlisted" in send_mail.call_args.kwargs["subject"]

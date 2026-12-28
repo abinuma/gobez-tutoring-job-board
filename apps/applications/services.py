@@ -61,6 +61,9 @@ def withdraw_application(*, application, user):
     application.status = "withdrawn"
     application.status_changed_at = timezone.now()
     application.save(update_fields=["status", "status_changed_at", "updated_at"])
+    from apps.notifications.tasks import send_application_status_email
+
+    send_application_status_email.delay(application.pk)
     return application
 
 
@@ -76,6 +79,9 @@ def review_application(*, application, status):
     if status == "hired":
         application.vacancy.status = "filled"
         application.vacancy.save(update_fields=["status", "updated_at"])
+    from apps.notifications.tasks import send_application_status_email
+
+    send_application_status_email.delay(application.pk)
     return application
 
 
@@ -90,4 +96,7 @@ def reopen_application(*, application):
         application.vacancy.status = "open"
         application.vacancy.published_at = timezone.now()
         application.vacancy.save(update_fields=["status", "published_at", "updated_at"])
+    from apps.notifications.tasks import send_application_status_email
+
+    send_application_status_email.delay(application.pk)
     return application

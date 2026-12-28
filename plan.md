@@ -48,7 +48,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 **Done when:** one tutor cannot open another tutor's files.
 
 ## Phase 5: Vacancies
-- [ ] Model and admin posting — `feat(vacancies): add vacancy model and admin`
+- [x] Model and admin posting — `feat(vacancies): add vacancy model and admin`
 - [ ] Public list and detail — `feat(vacancies): add public vacancy pages`
 - [ ] HTMX filters and pagination — `feat(vacancies): add filtering and pagination`
 

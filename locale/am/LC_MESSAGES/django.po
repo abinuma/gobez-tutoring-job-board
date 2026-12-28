@@ -1,0 +1,50 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Gobez 0.1.0\n"
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Log in"
+msgstr "ግባ"
+
+msgid "Sign up"
+msgstr "ተመዝገብ"
+
+msgid "About"
+msgstr "ስለ እኛ"
+
+msgid "FAQ"
+msgstr "ተደጋጋሚ ጥያቄዎች"
+
+msgid "Contact"
+msgstr "ያግኙን"
+
+msgid "Terms"
+msgstr "ውሎች"
+
+msgid "Privacy"
+msgstr "ግላዊነት"
+
+msgid "Support"
+msgstr "ድጋፍ"
+
+msgid "Browse vacancies"
+msgstr "ክፍት ቦታዎችን ይመልከቱ"
+
+msgid "Register as a tutor"
+msgstr "እንደ አስጠኚ ይመዝገቡ"
+
+msgid "How it works"
+msgstr "እንዴት ይሰራል"
+
+msgid "My Applications"
+msgstr "ማመልከቻዎቼ"
+
+msgid "Alert Settings"
+msgstr "የማስጠንቀቂያ ቅንብሮች"
+
+msgid "No open vacancies yet"
+msgstr "እስካሁን ክፍት የሥራ ቦታ የለም"
+
+msgid "Save settings"
+msgstr "ቅንብሮችን አስቀምጥ"

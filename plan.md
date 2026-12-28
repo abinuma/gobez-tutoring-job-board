@@ -61,7 +61,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [x] Rule and permission tests — `test(applications): cover eligibility rules`
 
 ## Phase 7: Matching and email alerts
-- [ ] Celery setup — `chore(jobs): configure celery`
+- [x] Celery setup — `chore(jobs): configure celery`
 - [ ] Matching rules with tests — `feat(notifications): add job matching`
 - [ ] Preferences and email alerts, no duplicates — `feat(notifications): send email job alerts`
 - [ ] Status change emails — `feat(notifications): email application updates`

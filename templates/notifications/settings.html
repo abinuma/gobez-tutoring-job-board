@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Gobez · {% translate "Alert Settings" %}{% endblock %}
+
+{% block page_content %}
+  <div class="public-page public-page--reading">
+    <header class="page-heading"><h1>{% translate "Alert Settings" %}</h1><p>{% translate "Choose how Gobez should notify you about matching tutoring vacancies." %}</p></header>
+    <form class="preference-card" method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button button--primary" type="submit">{% translate "Save settings" %}</button>
+    </form>
+  </div>
+{% endblock %}

@@ -63,7 +63,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 ## Phase 7: Matching and email alerts
 - [x] Celery setup — `chore(jobs): configure celery`
 - [x] Matching rules with tests — `feat(notifications): add job matching`
-- [ ] Preferences and email alerts, no duplicates — `feat(notifications): send email job alerts`
+- [x] Preferences and email alerts, no duplicates — `feat(notifications): send email job alerts`
 - [ ] Status change emails — `feat(notifications): email application updates`
 
 ## Phase 8: Telegram and SMS

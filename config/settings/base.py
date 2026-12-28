@@ -123,3 +123,4 @@ CELERY_BROKER_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 CELERY_RESULT_BACKEND = CELERY_BROKER_URL
 CELERY_TASK_ALWAYS_EAGER = False
 CELERY_TIMEZONE = TIME_ZONE
+SMS_API_URL = os.getenv("SMS_API_URL", "https://sms-provider.invalid/messages")

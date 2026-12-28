@@ -68,7 +68,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 
 ## Phase 8: Telegram and SMS
 - [x] Bot linking with one-time token and secured webhook — `feat(notifications): add telegram alerts`
-- [ ] SMS channel with retry limit — `feat(notifications): add sms alerts`
+- [x] SMS channel with retry limit — `feat(notifications): add sms alerts`
 
 ## Phase 9: Quality
 - [ ] Complete Amharic translation (have a fluent speaker review) — `feat(i18n): complete amharic translations`

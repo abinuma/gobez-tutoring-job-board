@@ -1,0 +1,13 @@
+import pytest
+from django.urls import reverse
+
+
+@pytest.mark.django_db
+def test_auth_pages_use_shared_layout(client):
+    response = client.get(reverse("account_login"))
+
+    assert response.status_code == 200
+    content = response.content.decode()
+    assert 'class="site-header"' in content
+    assert 'class="site-footer"' in content
+    assert 'href="/static/css/app.css"' in content

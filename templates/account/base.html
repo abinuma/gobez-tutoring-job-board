@@ -1,5 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Gobez</title></head>
-<body><main>{% block content %}{% endblock %}</main></body>
-</html>
+{% extends "base.html" %}
+
+{% block page_content %}
+  <section class="auth-card" aria-labelledby="auth-title">
+    {% block content %}{% endblock %}
+  </section>
+{% endblock %}

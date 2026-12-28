@@ -1,0 +1,60 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gobez connects qualified tutors with tutoring vacancies across Ethiopia.">
+  <title>{% block title %}Gobez{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Mulish:wght@700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="Gobez home">
+          <span class="brand__mark" aria-hidden="true">G</span>
+          <span>Gobez</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="site-nav__link" href="{% url 'account_login' %}">{% translate "Log in" %}</a>
+          <a class="button button--primary button--compact" href="{% url 'account_signup' %}">{% translate "Sign up" %}</a>
+        </nav>
+      </div>
+    </header>
+
+    {% if messages %}
+      <div class="message-stack" aria-live="polite">
+        {% for message in messages %}
+          <div class="message message--{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <main class="site-main">
+      {% block page_content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#about">{% translate "About" %}</a>
+          <a href="#faq">{% translate "FAQ" %}</a>
+          <a href="mailto:help@gobez.et">{% translate "Contact" %}</a>
+          <a href="#terms">{% translate "Terms" %}</a>
+          <a href="#privacy">{% translate "Privacy" %}</a>
+        </nav>
+        <div class="footer-meta">
+          <span>{% translate "Gobez Tutoring Job Board" %} · {% translate "Addis Ababa, Ethiopia" %}</span>
+          <span>{% translate "Support" %}: help@gobez.et</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

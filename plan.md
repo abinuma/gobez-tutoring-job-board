@@ -33,7 +33,7 @@ Example fix: `fix(applications): block applying to a closed vacancy`
 
 ## Phase 3: Layout and design
 Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
-- [ ] Tailwind, base template, header, footer — `feat(ui): add base layout`
+- [x] Tailwind, base template, header, footer — `feat(ui): add base layout`
 - [ ] Dark and light mode without flash on load — `feat(ui): add theme toggle`
 - [ ] Language switch and Amharic font — `feat(i18n): add english and amharic switching`
 - [ ] Public pages — `feat(core): add public pages`

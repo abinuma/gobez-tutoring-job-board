@@ -1,0 +1,65 @@
+:root {
+  --primary: #0f766e;
+  --primary-container: #e8f3f0;
+  --on-primary: #ffffff;
+  --accent: #f59e0b;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --on-surface: #0f172a;
+  --on-surface-muted: #565e74;
+  --outline: #bdc9c6;
+  --outline-variant: #d9e5e2;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --page-margin: 16px;
+  --section-gap: 32px;
+  color: var(--on-surface);
+  background: var(--background);
+  font-family: "Instrument Sans", sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; }
+body { margin: 0; min-width: 320px; background: var(--background); }
+a { color: inherit; }
+
+.site-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.site-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--outline-variant); background: var(--surface); }
+.site-header__inner, .site-footer__inner, .site-main { width: min(100%, 1024px); margin: 0 auto; }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px var(--page-margin); }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--on-surface); font-family: "Mulish", sans-serif; font-size: 20px; font-weight: 700; text-decoration: none; }
+.brand__mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius); color: var(--on-primary); background: var(--primary); font-family: "Mulish", sans-serif; font-size: 18px; }
+.site-nav { display: flex; align-items: center; gap: 8px; }
+.site-nav__link, .footer-links a { font-size: 12px; font-weight: 600; text-decoration: none; }
+.site-nav__link { padding: 8px; }
+.site-nav__link:hover, .footer-links a:hover { color: var(--primary); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: var(--radius); padding: 8px 16px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.button--compact { min-height: 36px; padding: 8px 12px; font-size: 12px; }
+.button--primary { color: var(--on-primary); background: var(--primary); }
+.button--primary:hover { filter: brightness(.94); }
+.site-main { flex: 1; padding: 32px var(--page-margin); }
+.auth-card { width: min(100%, 480px); margin: 0 auto; padding: 24px; border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface); box-shadow: 0 8px 24px rgb(15 23 42 / 6%); }
+.auth-card h1 { margin: 0 0 24px; color: var(--on-surface); font-family: "Mulish", sans-serif; font-size: 24px; line-height: 1.25; }
+.auth-card form p { margin: 0 0 16px; }
+.auth-card label { display: block; margin-bottom: 6px; color: var(--on-surface); font-size: 14px; font-weight: 600; }
+.auth-card input { width: 100%; min-height: 44px; border: 1px solid var(--outline); border-radius: var(--radius); padding: 10px 12px; color: var(--on-surface); background: var(--surface); font: inherit; }
+.auth-card input:focus { border-color: var(--primary); outline: 2px solid var(--primary-container); outline-offset: 1px; }
+.auth-card button[type="submit"] { width: 100%; min-height: 44px; border: 0; border-radius: var(--radius); padding: 10px 16px; color: var(--on-primary); background: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
+.auth-card a { color: var(--primary); font-weight: 600; }
+.auth-card ul.errorlist { margin: 0 0 8px; padding: 0; color: #b42318; list-style: none; font-size: 13px; }
+.message-stack { width: min(100%, 1024px); margin: 16px auto 0; padding: 0 var(--page-margin); }
+.message { border-radius: var(--radius); padding: 12px 16px; background: var(--primary-container); font-size: 14px; }
+.site-footer { border-top: 1px solid var(--outline-variant); background: var(--surface); }
+.site-footer__inner { display: flex; flex-direction: column; gap: 16px; padding: 24px var(--page-margin); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-meta { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--outline-variant); padding-top: 12px; color: var(--on-surface-muted); font-size: 13px; }
+
+@media (min-width: 640px) {
+  .site-header__inner, .site-footer__inner, .site-main { padding-left: 24px; padding-right: 24px; }
+  .site-footer__inner { gap: 16px; }
+  .footer-meta { flex-direction: row; align-items: center; justify-content: space-between; }
+}

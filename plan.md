@@ -55,7 +55,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 **Done when:** drafts and private notes are never visible publicly.
 
 ## Phase 6: Applications
-- [ ] Apply and withdraw with all rules — `feat(applications): add apply and withdraw`
+- [x] Apply and withdraw with all rules — `feat(applications): add apply and withdraw`
 - [ ] Tutor dashboard — `feat(applications): add application tracking`
 - [ ] Admin shortlist, hire, reject, reopen — `feat(applications): add admin review actions`
 - [ ] Rule and permission tests — `test(applications): cover eligibility rules`

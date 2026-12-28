@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "apps.core",
     "apps.tutors",
     "apps.vacancies",
+    "apps.applications",
 ]
 
 MIDDLEWARE = [

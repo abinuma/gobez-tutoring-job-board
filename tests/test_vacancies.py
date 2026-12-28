@@ -2,6 +2,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
+from django.urls import reverse
 from django.utils import timezone
 
 from apps.core.models import Area, GradeLevel, Subject
@@ -48,3 +49,46 @@ def test_public_queryset_excludes_drafts_and_future_vacancies(vacancy_lookup_dat
     public.subjects.add(subject)
 
     assert list(Vacancy.objects.public()) == [public]
+
+
+@pytest.mark.django_db
+def test_public_list_and_detail_hide_draft(client, vacancy_lookup_data):
+    area, grade, subject = vacancy_lookup_data
+    vacancy = Vacancy.objects.create(
+        title_en="Public maths tutor",
+        description_en="Teach maths",
+        pay_type="hourly",
+        pay_amount=Decimal("300.00"),
+        required_sex="any",
+        curriculum="local",
+        mode="remote",
+        start_date=date.today() + timedelta(days=7),
+        days_per_week=2,
+        hours_per_day=Decimal("1.50"),
+        status="open",
+        published_at=timezone.now(),
+        area=area,
+        grade_level=grade,
+    )
+    vacancy.subjects.add(subject)
+    draft = Vacancy.objects.create(
+        title_en="Secret draft",
+        description_en="Do not show",
+        pay_type="hourly",
+        pay_amount=Decimal("1.00"),
+        required_sex="any",
+        curriculum="local",
+        mode="remote",
+        start_date=date.today(),
+        days_per_week=1,
+        hours_per_day=Decimal("1.00"),
+    )
+
+    list_response = client.get(reverse("vacancies:list"))
+    detail_response = client.get(reverse("vacancies:detail", args=[vacancy.pk]))
+
+    assert list_response.status_code == 200
+    assert "Public maths tutor" in list_response.content.decode()
+    assert "Secret draft" not in list_response.content.decode()
+    assert detail_response.status_code == 200
+    assert client.get(reverse("vacancies:detail", args=[draft.pk])).status_code == 404

@@ -1,0 +1,14 @@
+<article class="vacancy-card">
+  <div class="vacancy-card__top">
+    <div>
+      <h2><a href="{% url 'vacancies:detail' vacancy.pk %}">{{ vacancy.title_en }}</a></h2>
+      <p class="muted">{% if vacancy.area %}{{ vacancy.area.name_en }}, {{ vacancy.area.city }}{% else %}Remote{% endif %} · {{ vacancy.get_mode_display }}</p>
+    </div>
+    <strong class="pay-label">{{ vacancy.pay_label }}</strong>
+  </div>
+  <div class="tag-row">
+    <span class="tag">{{ vacancy.start_date }}</span>
+    <span class="tag">{{ vacancy.get_curriculum_display }}</span>
+    {% if vacancy.negotiable %}<span class="tag tag--accent">Negotiable</span>{% endif %}
+  </div>
+</article>

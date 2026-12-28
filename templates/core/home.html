@@ -10,7 +10,8 @@
       <h1 id="home-title">{% translate "Find trusted tutoring work with families near you." %}</h1>
       <p class="lede">{% translate "Gobez connects qualified tutors with clear, verified home and online tutoring opportunities across Addis Ababa and regional cities." %}</p>
       <div class="button-row">
-        <a class="button button--primary" href="{% url 'account_signup' %}">{% translate "Register as a tutor" %}</a>
+        <a class="button button--primary" href="{% url 'vacancies:list' %}">{% translate "Browse vacancies" %}</a>
+        <a class="button button--secondary" href="{% url 'account_signup' %}">{% translate "Register as a tutor" %}</a>
         <a class="button button--secondary" href="{% url 'core:faq' %}">{% translate "How it works" %}</a>
       </div>
     </section>

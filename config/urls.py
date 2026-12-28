@@ -6,5 +6,6 @@ from apps.accounts.admin_site import admin_site
 urlpatterns = [
     path("admin/", admin_site.urls),
     path("accounts/", include("allauth.urls")),
+    path("vacancies/", include("apps.vacancies.urls")),
     path("", include("apps.core.urls")),
 ]

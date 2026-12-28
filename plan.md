@@ -49,7 +49,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 
 ## Phase 5: Vacancies
 - [x] Model and admin posting — `feat(vacancies): add vacancy model and admin`
-- [ ] Public list and detail — `feat(vacancies): add public vacancy pages`
+- [x] Public list and detail — `feat(vacancies): add public vacancy pages`
 - [ ] HTMX filters and pagination — `feat(vacancies): add filtering and pagination`
 
 **Done when:** drafts and private notes are never visible publicly.

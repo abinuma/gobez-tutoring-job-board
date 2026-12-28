@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Gobez · {{ vacancy.title_en }}{% endblock %}
+
+{% block page_content %}
+  <div class="public-page public-page--reading">
+    <a class="back-link" href="{% url 'vacancies:list' %}">← {% translate "Back to vacancies" %}</a>
+    <article class="vacancy-detail">
+      <header class="page-heading">
+        <div class="vacancy-card__top">
+          <div><h1>{{ vacancy.title_en }}</h1><p>{{ vacancy.get_mode_display }}{% if vacancy.area %} · {{ vacancy.area.name_en }}, {{ vacancy.area.city }}{% endif %}</p></div>
+          <strong class="pay-label">{{ vacancy.pay_label }}</strong>
+        </div>
+      </header>
+      <div class="detail-grid">
+        <div><h2>{% translate "About this vacancy" %}</h2><p class="detail-copy">{{ vacancy.description_en }}</p></div>
+        <dl class="detail-facts">
+          <div><dt>{% translate "Starts" %}</dt><dd>{{ vacancy.start_date }}</dd></div>
+          <div><dt>{% translate "Schedule" %}</dt><dd>{{ vacancy.days_per_week }} days · {{ vacancy.hours_per_day }} hours/day</dd></div>
+          <div><dt>{% translate "Curriculum" %}</dt><dd>{{ vacancy.get_curriculum_display }}</dd></div>
+          {% if vacancy.grade_level %}<div><dt>{% translate "Grade" %}</dt><dd>{{ vacancy.grade_level.name_en }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      <div class="button-row"><a class="button button--primary" href="{% url 'account_login' %}?next={{ request.path }}">{% translate "Log in to apply" %}</a><a class="button button--secondary" href="{% url 'account_signup' %}">{% translate "Create tutor account" %}</a></div>
+    </article>
+  </div>
+{% endblock %}

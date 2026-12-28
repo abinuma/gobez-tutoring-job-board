@@ -59,11 +59,11 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <nav class="footer-links" aria-label="Footer navigation">
-          <a href="#about" data-i18n="about">{% translate "About" %}</a>
-          <a href="#faq" data-i18n="faq">{% translate "FAQ" %}</a>
-          <a href="mailto:help@gobez.et" data-i18n="contact">{% translate "Contact" %}</a>
-          <a href="#terms" data-i18n="terms">{% translate "Terms" %}</a>
-          <a href="#privacy" data-i18n="privacy">{% translate "Privacy" %}</a>
+          <a href="{% url 'core:about' %}" data-i18n="about">{% translate "About" %}</a>
+          <a href="{% url 'core:faq' %}" data-i18n="faq">{% translate "FAQ" %}</a>
+          <a href="{% url 'core:contact' %}" data-i18n="contact">{% translate "Contact" %}</a>
+          <a href="{% url 'core:terms' %}" data-i18n="terms">{% translate "Terms" %}</a>
+          <a href="{% url 'core:privacy' %}" data-i18n="privacy">{% translate "Privacy" %}</a>
         </nav>
         <div class="footer-meta">
           <span data-i18n="footerCopy">{% translate "Gobez Tutoring Job Board" %} · {% translate "Addis Ababa, Ethiopia" %}</span>

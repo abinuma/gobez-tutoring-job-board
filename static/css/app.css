@@ -78,6 +78,44 @@ a { color: inherit; }
 .footer-meta { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--outline-variant); padding-top: 12px; color: var(--on-surface-muted); font-size: 13px; }
 html[lang="am"] body { font-family: "Noto Sans Ethiopic", "Instrument Sans", sans-serif; }
 html[lang="am"] .brand, html[lang="am"] .auth-card h1 { font-family: "Noto Sans Ethiopic", "Mulish", sans-serif; }
+.public-page { display: flex; flex-direction: column; gap: 32px; }
+.hero-card, .trust-card, .faq-card, .support-card, .prose-card { border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface); }
+.hero-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.eyebrow { align-self: flex-start; margin: 0; border-radius: 999px; padding: 6px 12px; color: var(--primary); background: var(--primary-container); font-size: 12px; font-weight: 600; }
+.hero-card h1, .page-heading h1 { max-width: 720px; margin: 0; font-family: "Mulish", sans-serif; font-size: 28px; line-height: 1.22; letter-spacing: -.4px; }
+.lede, .page-heading p, .section-heading p, .trust-card p, .info-card p, .faq-card p, .support-card p, .prose-card p { margin: 0; color: var(--on-surface-muted); font-size: 14px; line-height: 1.45; }
+.lede { max-width: 680px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.button--secondary { border-color: var(--outline); color: var(--on-surface); background: var(--surface); }
+.button--secondary:hover { background: var(--surface-subtle); }
+.content-section { display: flex; flex-direction: column; gap: 12px; }
+.section-heading { display: flex; flex-direction: column; gap: 4px; }
+.section-heading h2, .trust-card h2, .support-card h2, .prose-card h2 { margin: 0; font-family: "Mulish", sans-serif; font-size: 20px; line-height: 1.3; }
+.card-grid { display: grid; gap: 12px; }
+.info-card { display: flex; flex-direction: column; gap: 8px; min-height: 160px; padding: 16px; border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface); }
+.info-card h3 { margin: 0; font-size: 16px; }
+.step-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius); color: #00201d; background: var(--primary-container); font-weight: 700; }
+.step-icon--accent { background: #ffeed9; color: #472a00; }
+.trust-card, .support-card { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.trust-card > div { display: flex; flex-direction: column; gap: 8px; }
+.trust-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--on-surface); font-size: 13px; }
+.page-heading { display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--outline-variant); }
+.public-page--reading { width: min(100%, 720px); margin: 0 auto; }
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.faq-card h2 { margin: 0; font-size: 16px; line-height: 1.35; }
+.support-card { align-items: flex-start; }
+.support-card > div { display: flex; flex-direction: column; gap: 4px; }
+.prose-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+
+@media (min-width: 640px) {
+  .hero-card, .trust-card { padding: 24px; }
+  .card-grid--three { grid-template-columns: repeat(3, 1fr); }
+  .trust-card, .support-card { flex-direction: row; align-items: center; justify-content: space-between; }
+  .trust-card > div { max-width: 560px; }
+  .trust-list { grid-template-columns: repeat(3, 1fr); }
+  .support-card { align-items: center; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   :root { color-scheme: light; transition: color-scheme 120ms ease-out; }

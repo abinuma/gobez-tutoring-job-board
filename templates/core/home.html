@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Gobez · {% translate "Tutoring jobs across Ethiopia" %}{% endblock %}
+
+{% block page_content %}
+  <div class="public-page public-page--home">
+    <section class="hero-card" aria-labelledby="home-title">
+      <p class="eyebrow">✓ {% translate "Tutoring jobs across Ethiopia" %}</p>
+      <h1 id="home-title">{% translate "Find trusted tutoring work with families near you." %}</h1>
+      <p class="lede">{% translate "Gobez connects qualified tutors with clear, verified home and online tutoring opportunities across Addis Ababa and regional cities." %}</p>
+      <div class="button-row">
+        <a class="button button--primary" href="{% url 'account_signup' %}">{% translate "Register as a tutor" %}</a>
+        <a class="button button--secondary" href="{% url 'core:faq' %}">{% translate "How it works" %}</a>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="how-title">
+      <div class="section-heading">
+        <h2 id="how-title">{% translate "How it works" %}</h2>
+        <p>{% translate "Three straightforward steps from profile to first lesson." %}</p>
+      </div>
+      <div class="card-grid card-grid--three">
+        <article class="info-card"><span class="step-icon">1</span><h3>{% translate "Register" %}</h3><p>{% translate "Create a tutor profile with the subjects, grades, curricula, and areas you teach." %}</p></article>
+        <article class="info-card"><span class="step-icon">2</span><h3>{% translate "Apply" %}</h3><p>{% translate "Compare open vacancies by schedule, area, and ETB pay, then send an application." %}</p></article>
+        <article class="info-card"><span class="step-icon step-icon--accent">3</span><h3>{% translate "Get hired" %}</h3><p>{% translate "Connect with shortlisted families, confirm hours, and start teaching on your schedule." %}</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="trust-title">
+      <div class="trust-card">
+        <div>
+          <h2 id="trust-title">{% translate "Why tutors verify their National ID" %}</h2>
+          <p>{% translate "Families invite verified tutors first because home tutoring requires trust. Verification adds confidence while keeping ID details private." %}</p>
+        </div>
+        <ul class="trust-list">
+          <li>✓ {% translate "Verified badge on your profile" %}</li>
+          <li>✓ {% translate "Priority review by families" %}</li>
+          <li>✓ {% translate "ID details are never shared publicly" %}</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+{% endblock %}

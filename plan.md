@@ -36,7 +36,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [x] Tailwind, base template, header, footer — `feat(ui): add base layout`
 - [x] Dark and light mode without flash on load — `feat(ui): add theme toggle`
 - [x] Language switch and Amharic font — `feat(i18n): add english and amharic switching`
-- [ ] Public pages — `feat(core): add public pages`
+- [x] Public pages — `feat(core): add public pages`
 
 ## Phase 4: Tutor profile
 - [ ] Subject, area, grade models and seed command — `feat(core): add lookup data`

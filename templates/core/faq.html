@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Gobez · {% translate "Frequently Asked Questions" %}{% endblock %}
+
+{% block page_content %}
+  <div class="public-page public-page--reading">
+    <header class="page-heading">
+      <h1>{% translate "Frequently Asked Questions" %}</h1>
+      <p>{% translate "Clear answers for tutors on profiles, ID verification, applications, and ETB pay." %}</p>
+    </header>
+    <section class="faq-list" aria-label="{% translate 'Questions and answers for tutors' %}">
+      <article class="faq-card"><h2>{% translate "How do I apply for a tutoring vacancy?" %}</h2><p>{% translate "Create a free tutor account, complete your subject and grade profile, and open any vacancy that fits your schedule and area. Send an application with an optional note." %}</p></article>
+      <article class="faq-card"><h2>{% translate "Why should I verify my Ethiopian National ID?" %}</h2><p>{% translate "Verification adds a trusted badge to your profile while keeping your ID number private and never shared publicly." %}</p></article>
+      <article class="faq-card"><h2>{% translate "How is pay listed and agreed upon?" %}</h2><p>{% translate "Every vacancy lists compensation in ETB either per hour or per month. Negotiable listings can be discussed directly with the family once shortlisted." %}</p></article>
+      <article class="faq-card"><h2>{% translate "Are there remote tutoring opportunities?" %}</h2><p>{% translate "Yes. Vacancies can be in-person in your neighborhood or remote for online lessons." %}</p></article>
+      <article class="faq-card"><h2>{% translate "What happens after I submit an application?" %}</h2><p>{% translate "We notify you if the family shortlists your profile. From there, you confirm the start date, weekly days, and hours per day." %}</p></article>
+    </section>
+    <section class="support-card"><div><h2>{% translate "Still have a question?" %}</h2><p>{% translate "Reach our support team at help@gobez.et." %}</p></div><a class="button button--primary" href="{% url 'core:contact' %}">{% translate "Contact us" %}</a></section>
+  </div>
+{% endblock %}

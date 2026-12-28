@@ -74,7 +74,7 @@ Needs logo, colors and Stitch designs. If missing, use neutral placeholders.
 - [ ] Complete Amharic translation (have a fluent speaker review) — `feat(i18n): complete amharic translations`
 - [x] Query, image and caching improvements — `perf: optimize pages for slow networks`
 - [x] Security settings; `manage.py check --deploy` — `chore(security): harden production settings`
-- [ ] Phone, dark mode and accessibility fixes — `fix(ui): resolve responsive and accessibility issues`
+- [x] Phone, dark mode and accessibility fixes — `fix(ui): resolve responsive and accessibility issues`
 
 ## Phase 10: Launch
 - [ ] Production Dockerfile and release steps — `chore(deploy): add production configuration`

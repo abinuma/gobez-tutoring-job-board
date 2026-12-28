@@ -23,6 +23,7 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">{% translate "Skip to main content" %}</a>
   <div class="site-shell">
     <header class="site-header">
       <div class="site-header__inner">
@@ -53,7 +54,7 @@
       </div>
     {% endif %}
 
-    <main class="site-main">
+    <main id="main-content" class="site-main">
       {% block page_content %}{% endblock %}
     </main>
 

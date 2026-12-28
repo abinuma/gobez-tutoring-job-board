@@ -40,6 +40,9 @@
 html { min-width: 320px; }
 body { margin: 0; min-width: 320px; background: var(--background); }
 a { color: inherit; }
+.skip-link { position: absolute; top: -48px; left: 16px; z-index: 100; border-radius: var(--radius); padding: 10px 14px; color: var(--on-primary); background: var(--primary); font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 8px; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .site-shell { min-height: 100vh; display: flex; flex-direction: column; }
 .site-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--outline-variant); background: var(--surface); }

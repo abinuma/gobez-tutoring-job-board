@@ -29,6 +29,7 @@ class TutorProfileForm(forms.ModelForm):
         )
         widgets = {
             "birth_date": forms.DateInput(attrs={"type": "date"}),
+            "phone": forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
             "experience_details": forms.Textarea(attrs={"rows": 4}),
             "subjects": forms.CheckboxSelectMultiple,
             "grade_levels": forms.CheckboxSelectMultiple,
